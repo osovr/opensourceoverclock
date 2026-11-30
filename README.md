@@ -8,7 +8,7 @@ PCs on your network can be reached from the same phone page, and it can tell you
 
 Free and open source under the MIT licence. Every feature is in the app: no accounts, no subscription, no telemetry.
 
-> > **Status: version 0.1.0, first public release.** Overclocking can damage
+> **Status: version 0.1.0, first public release.** Overclocking can damage
 > hardware or lose data. Start with small steps, read the Safety section, and please report what you find (see
 > [CONTRIBUTING.md](CONTRIBUTING.md)).
 ## Running it
