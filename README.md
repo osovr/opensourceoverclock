@@ -31,10 +31,6 @@ If it will not start or crashes, run `CrashReport\Collect crash info.cmd`. It ma
 | **Driver-free** (recommended for online games) | Loads no driver. Full specs, live clocks, Windows power mode and processor settings, NVIDIA GPU tuning and fan curves, live readings for every graphics card, CPU package power on Intel with Windows 11, Dell laptop fans and thermal modes. |
 | **Full sensors with PawnIO** | Adds per-core CPU temperature, core voltage, exact clocks, package power, PL1/PL2 and AMD limits, DDR5 module details (SPD), motherboard fans and DRAM timings, through the open-source PawnIO driver by namazso. Needs administrator rights and the PawnIO files (see `third_party/pawnio/README.md`). |
 
-PawnIO runs inside the Windows kernel, so some anti-cheat systems may react to it. If you play games with strict
-anti-cheat, stay in driver-free mode. Driver-free mode uses only normal Windows functions and NVIDIA's own
-driver libraries (`nvml.dll`, `nvapi64.dll`): no driver, no reading other programs' memory, no injection.
-
 ## What it does
 
 - **Hardware pages:** CPU, caches, mainboard, memory and DDR5 modules, graphics, storage (health, SMART, NVMe log),
