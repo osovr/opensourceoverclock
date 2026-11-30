@@ -1,0 +1,190 @@
+osovr — third-party notices
+=============================
+
+Downloaded separately, not stored in the repository (see third_party/pawnio/README.md)
+-------------------------------------------------------------------------------------
+PawnIO_setup.exe
+  The official PawnIO installer by namazso, unchanged and signed by its author.
+  Source code and license: https://github.com/namazso/PawnIO    Website: https://pawnio.eu/
+
+*.bin (IntelMSR, AMDFamily17, IntelMCHBAR, SmbusI801, DellSMM)
+  PawnIO's signed modules from the PawnIO.Modules release, unchanged.
+  License: GNU Lesser General Public License 2.1, full text in pawnio\LICENSE-PawnIO.Modules.txt.
+  Source code: https://github.com/namazso/PawnIO.Modules
+
+Included inside opensourceoverclock.exe
+---------------------------
+Jersey 25 Regular (the taskbar stats font, also served to the phone dashboard, and the game overlay's
+numbers by default)
+  By Sarah Cadigan-Fried and The Soft Type Project Authors, from Google Fonts, subset to the characters
+  the taskbar stats use (letters, digits, punctuation, the degree sign and the dash); nothing else changed.
+  OSOVR loads it for itself only; it isn't installed on your PC.
+  License: SIL Open Font License 1.1, full text at the end of this file.
+  Source: https://github.com/scfried/soft-type-jersey
+
+Major Mono Display Regular (the name in the window header)
+  By The Major Mono Project Authors, from Google Fonts, subset to ASCII and with the outlines thickened; nothing else changed.
+
+Press Start 2P Regular (the game overlay's labels by default)
+  By CodeMan38 (Cody Boisclair), from Google Fonts, unchanged and complete. Its Reserved Font Name is
+  "Press Start 2P", so it is included whole and unmodified, as the licence requires for that name.
+  OSOVR loads it for itself only; it isn't installed on your PC.
+  License: SIL Open Font License 1.1, full text at the end of this file.
+  Source: Google Fonts (fonts.google.com/specimen/Press+Start+2P); originally https://www.zone38.net/font/
+
+Used from your PC, not included
+-------------------------------
+NVIDIA's nvml.dll and nvapi64.dll come with NVIDIA's graphics driver and are loaded only when an
+NVIDIA card is present.
+Tailscale's command line (tailscale.exe), when you install Tailscale yourself and turn on Share outside
+your network: OSOVR runs it to turn Tailscale Funnel on and off (tailscale.com/kb/1223/funnel).
+Tailscale is a separate product with its own terms.
+
+Public documentation the readings are based on (no code from these is included)
+-----------------------------------------------------------------------------
+- Windows graphics readings: Microsoft's d3dkmthk.h documentation (D3DKMT adapter and node perf data).
+- CPU package power: Microsoft's Energy Meter Interface documentation (emi.h).
+- DDR5 SPD layout: JEDEC JESD400-5, as described by the illumos libjedec headers.
+- DDR5 SPD hub paging: the Linux spd5118 driver.
+- Dell firmware interfaces: the Linux kernel documentation and drivers for dell-wmi-ddv,
+  alienware-wmi and dell-smm-hwmon.
+- Storage: Microsoft's winioctl.h / ntddstor.h / ntdddisk.h / ntddscsi.h documentation (storage
+  property and protocol-specific queries, failure prediction, SMART and SCSI pass-through, disk
+  performance counters) and "Working with NVMe drives"; the NVM Express Base Specification (Identify
+  Controller, SMART / Health Information log); the ATA/ATAPI Command Set (IDENTIFY DEVICE words) and
+  SFF-8035 (SMART attribute table); T10 SAT (ATA PASS-THROUGH). Attribute names follow the common
+  defaults documented by smartmontools.
+- System health: Microsoft's documentation for the Windows Event Log API (winevt.h), Configuration
+  Manager (cfgmgr32.h, Device Manager problem codes), the battery class driver (poclass.h), Windows
+  Security Center (wscapi.h, iwscapi.h), CallNtPowerInformation, GetPerformanceInfo and the bug check
+  code reference; NVIDIA's NVML clock throttle reasons.
+- Network: Microsoft's documentation for the IP Helper API (iphlpapi.h, iptypes.h, netioapi.h:
+  GetAdaptersAddresses, GetIfEntry2, IcmpSendEcho), the Native Wi-Fi API (wlanapi.h, windot11.h), the
+  Network List Manager (netlistmgr.h), NDIS interface types and media (ifdef.h, ntddndis.h) and the
+  network adapter registry keywords; RFC 5952 (writing IPv6 addresses).
+- Taskbar stats: placement inside the taskbar follows the approach of TrafficMonitor (zhongyang219,
+  Anti-996 License): a child window of Shell_TrayWnd left of TrayNotifyWnd on Windows 11, and of ReBarWindow32
+  with MSTaskSwWClass narrowed on Windows 10. No TrafficMonitor code is included. Microsoft's
+  documentation for GetSystemTimes, IOCTL_DISK_PERFORMANCE and GetIfTable2/GetIfEntry2.
+- Remote monitoring and alerts: Microsoft's documentation for Windows Sockets (winsock2.h), WinHTTP
+  (winhttp.h), Shell_NotifyIcon and BCryptGenRandom; ISO/IEC 18004 (QR codes; the encoder in src/qr.h is
+  written for OSOVR); the Prometheus text exposition format; the ntfy publishing API (docs.ntfy.sh)
+  and Discord's webhook documentation. ntfy and Discord are services you choose to use; OSOVR only
+  sends to them when you set them up.
+- Intel and AMD processor registers: Intel and AMD documentation and the Linux coretemp, k10temp
+  and intel_rapl drivers.
+- Frames per second and the game overlay: the method follows Intel's PresentMon (github.com/
+  GameTechDev/PresentMon, MIT License) and Microsoft's event documentation for Microsoft-Windows-DXGI,
+  Microsoft-Windows-D3D9 and Microsoft-Windows-DxgKrnl present events, read through the Event Tracing
+  for Windows API (evntrace.h, evntcons.h). No PresentMon code is included; OSOVR's listener is
+  written for OSOVR. The overlay is a see-through, click-through layered window (UpdateLayeredWindow,
+  SetWindowDisplayAffinity); it loads nothing into any game. NVIDIA FrameView's separate-window,
+  multi-plane-overlay approach is credited as the design OSOVR follows.
+
+Test tools (not part of opensourceoverclock.exe or of what it does)
+-------------------------------------------------------
+stb_truetype.h (tests/overlay) — by Sean Barrett, public domain / MIT, from github.com/nothings/stb.
+  Used only to render the overlay's fonts on Linux so the build's tests can check how the overlay looks.
+  It is never compiled into opensourceoverclock.exe and never runs on your PC.
+
+
+Font licenses (Jersey 25, Major Mono Display and Press Start 2P)
+----------------------------------------------------------------
+Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+
+Copyright 2018 The Major Mono Project Authors (https://github.com/googlefonts/majormono)
+
+Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net),
+with Reserved Font Name "Press Start 2P".
+
+All three fonts are licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
