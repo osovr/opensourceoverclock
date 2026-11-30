@@ -1,0 +1,50 @@
+1 ICON "app.ico"
+1 24 "app.manifest"
+
+// Jersey 25 (SIL Open Font License 1.1, see fonts/Jersey25-OFL.txt), subset to the characters the taskbar
+// stats use: their font, loaded privately
+2 10 "fonts/Jersey25-Regular-subset.ttf"
+
+// Press Start 2P (SIL Open Font License 1.1, see fonts/PressStart2P-OFL.txt), unmodified: the game overlay's labels
+4 10 "fonts/PressStart2P-Regular.ttf"
+
+// Stack Sans Headline (SIL Open Font License 1.1, see fonts/StackSansHeadline-OFL.txt), Bold instance of the variable font, subset to ASCII: the name in the window header
+8 10 "fonts/StackSansHeadline-Bold-subset.ttf"
+
+// The phone dashboard's page icon (the app icon: the rocket) at three sizes, from tools/make_chip_header.py
+5 10 "icon128.png"
+6 10 "icon256.png"
+7 10 "icon512.png"
+
+// The phone dashboard remote monitoring serves (it also serves the font above, for its numbers)
+3 10 "dash.html"
+
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x2
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "osovr"
+      VALUE "FileDescription", "OSOVR - system information and tuning"
+      VALUE "FileVersion", "0.1.0"
+      VALUE "InternalName", "OSOVR"
+      VALUE "LegalCopyright", "Copyright (C) 2026 osovr. MIT licence."
+      VALUE "OriginalFilename", "opensourceoverclock.exe"
+      VALUE "ProductName", "OSOVR"
+      VALUE "ProductVersion", "0.1.0"
+      VALUE "Comments", "Shows and tunes your PC's hardware. Driver-free, no installer, open source."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
